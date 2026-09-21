@@ -88,6 +88,19 @@
 		}
 
 
+		/* Lowest visible layer; shares the shell's logical frame and power state. */
+		.backplate-image {
+			z-index: 0;
+			opacity: 1;
+			transition: opacity 0.30s ease-out;
+		}
+
+		.backplate-image.powered-off {
+			opacity: 0;
+			transition-duration: 0.24s;
+			transition-timing-function: ease-in;
+		}
+
 		.shell-image {
 			z-index: 20;
 		}
@@ -722,7 +735,7 @@
 
 
 				<!-- ==================================================
-				     TIGHT BLOOM INTENSITY
+				     TIGHT BLOOM INTENSITY (2x alpha gain; threshold unchanged)
 				     ================================================== -->
 
 				<feComponentTransfer
@@ -748,7 +761,7 @@
 
 					<feFuncA
 						type="linear"
-						slope="0.75"
+						slope="1.50"
 					/>
 
 				</feComponentTransfer>
@@ -756,7 +769,7 @@
 
 
 				<!-- ==================================================
-				     MEDIUM BLOOM INTENSITY
+				     MEDIUM BLOOM INTENSITY (2x alpha gain)
 				     ================================================== -->
 
 				<feComponentTransfer
@@ -782,7 +795,7 @@
 
 					<feFuncA
 						type="linear"
-						slope="0.48"
+						slope="0.96"
 					/>
 
 				</feComponentTransfer>
@@ -790,7 +803,7 @@
 
 
 				<!-- ==================================================
-				     LARGE BLOOM INTENSITY
+				     LARGE BLOOM INTENSITY (2x alpha gain)
 				     ================================================== -->
 
 				<feComponentTransfer
@@ -816,7 +829,7 @@
 
 					<feFuncA
 						type="linear"
-						slope="0.24"
+						slope="0.48"
 					/>
 
 				</feComponentTransfer>
@@ -874,6 +887,17 @@
 	     ============================================================ -->
 
 	<div id="bloomRoot">
+
+		<!-- Full-frame backplate behind CRT, shell, and button overlays. -->
+		<img
+			id="backplateImage"
+			class="full-frame backplate-image"
+			src="Backplate-Test1.png"
+			width="1920"
+			height="1080"
+			alt=""
+			draggable="false"
+		>
 
 
 		<!-- ========================================================
@@ -1520,6 +1544,8 @@
 		   ELEMENTS
 		   ============================================================ */
 
+		const backplateImage = document.getElementById("backplateImage");
+
 		const shellImage =
 			document.getElementById(
 				"shellImage"
@@ -1885,6 +1911,8 @@
 
 		function positionInterface() {
 
+			positionFullFrameImage(backplateImage);
+
 
 			positionFullFrameImage(
 				shellImage
@@ -2128,6 +2156,9 @@
 		   ============================================================ */
 
 		function updatePowerButtonImage() {
+
+			// Keep the backplate synchronized for pointer, keyboard, and initialization.
+			backplateImage.classList.toggle("powered-off", !isPoweredOn);
 
 
 			if (isPoweredOn) {
