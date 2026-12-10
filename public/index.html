@@ -60,7 +60,7 @@ footer a { color: var(--accent); }
 html { background:#000 }
 body { animation: background-in 1s 4s backwards }
 header, .subtitle-row, #gallery, #about, footer { animation: reveal 1s 4s backwards }
-h1 img { image-rendering:pixelated; animation: ignition 4s both }
+h1 img { image-rendering:pixelated; filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 7px #ffffffdd) drop-shadow(0 0 17px #ffffff88); animation: ignition 4s both }
 .hero::after { content:"";position:fixed;inset:0;pointer-events:none;z-index:9;opacity:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23n)' d='M0 0h120v120H0z'/%3E%3C/svg%3E");animation:grain .12s steps(2) 33 }
 @keyframes grain { from{opacity:.09;background-position:0 0}to{opacity:.04;background-position:41px 13px} }
 @keyframes background-in { from {background-color:#000} to {background-color:var(--paper)} }
@@ -80,7 +80,7 @@ h1 img { image-rendering:pixelated; animation: ignition 4s both }
 </header>
 <main class="wrap" id="home">
   <section class="hero" aria-labelledby="home-title">
-    <h1 id="home-title"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGkAAAAOCAYAAAAsczLYAAABjUlEQVR4nNVYW5KEMAjErT0I3v9Qk5u4P1qLBDqdh7Oz/aNCuoGQRMvtOA6VO4qIMDZkZ/0MZjWKudfAjrSLe2b4hdBE/mr8djbpdRp240Q2ZGf9ftyoxt7widwn5hXYUexyXhl+Nn/2PuOkOXw5I5pMJLoH98hvn7229aN8LDL9i6/u2dtR/krwJfGzgPX7JmUBfINak8hMsm/UhUJyMn6GbJFF8aL8mZWP7CyqfKImdYsshj6s/9fxWlBvyJo0uxpaYHamPxajncPupt6TYDW/BVi/b1LvETICm0iR351pE43GFKkR2S3/HfVY+CaOcKv6v6dSWoci8Ut49STPrvynTpgioP7ouHt69Vl9lfvXU/Tlp9KHd++eFfHVcKv6s3cSCqTAx8KfwX6Lz575Gd9/4o7otvhlQBfWHzUpChJNqrVHQZHfjmHirwSjj/Jn+DOo9D/lnWShHfZs7CdDe/09Tbp+b7R+F7F+pG3tFl5n1adwK/9ZtOqD/u2f/GCVBTpWj9WKxrb4PfqU3g+MVpU9ZDdfSgAAAABJRU5ErkJggg==" alt="NODESTRADAMUS"></h1>
+    <h1 id="home-title"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGkAAAAOCAYAAAAsczLYAAABG0lEQVR4nO1YQQ7EIAism/7/y+5lmxA6wKjUuolzaQOCIKITS6312Fgb5+97VaoInSfz5Kxej+v1UQKdRgXyaG7W3lo/Zn3NGD5EsIzTAv49vZek1LNtbvnX9tWQR/FH9qzegpu/LlIUXFHfaAczHdQCtJgsmJ2rfcsxrH36/YGKtLEYrCI9zSaYztTHIuoctptaT4Js+whu/rpIPUdQK5gjciR5aT8jHwldxB7bW/7nfewyQCwqw+eb9q1zwU46jud3n+cfMb9M/zMwMj/M37qTZhVKUlZE2Xt3rmWvKW6P34yNpOHmz7I7tKhSjib19HLMinjrToPYFPwP0EIcrueN6LmI1Xu+pVxC+8miwlH8o4jyc/VlP7Cujy+ugmEhUG/aSQAAAABJRU5ErkJggg==" alt="NODESTRADAMUS"></h1>
     <div class="subtitle-row">
       <div class="subtitle"><span id="subtitle">Live concert visuals</span></div>
       <button class="icon-button" id="subtitle-toggle" type="button" aria-label="Pause rotating subtitle" hidden>Ⅱ</button>
