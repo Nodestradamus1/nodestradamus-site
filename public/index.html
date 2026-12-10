@@ -60,7 +60,7 @@ footer a { color: var(--accent); }
 html { background:#000 }
 body { animation: background-in 1s 4s backwards }
 header, .subtitle-row, #gallery, #about, footer { animation: reveal 1s 4s backwards }
-h1 img { image-rendering:pixelated; filter:drop-shadow(0 0 2px white) drop-shadow(0 0 8px #fff) drop-shadow(0 0 17px #ffffff80);animation: ignition 4s both }
+h1 img { image-rendering:pixelated; animation: ignition 4s both }
 .hero::after { content:"";position:fixed;inset:0;pointer-events:none;z-index:9;opacity:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23n)' d='M0 0h120v120H0z'/%3E%3C/svg%3E");animation:grain .12s steps(2) 33 }
 @keyframes grain { from{opacity:.09;background-position:0 0}to{opacity:.04;background-position:41px 13px} }
 @keyframes background-in { from {background-color:#000} to {background-color:var(--paper)} }
@@ -80,7 +80,7 @@ h1 img { image-rendering:pixelated; filter:drop-shadow(0 0 2px white) drop-shado
 </header>
 <main class="wrap" id="home">
   <section class="hero" aria-labelledby="home-title">
-    <h1 id="home-title"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEEAAAAICAYAAACmoJLhAAACBklEQVR4nJWVPWhUURCFvzESFTsTQRBsFAs7Sys7tQlEsFhBiZYp0kjAQhRFt1ICmka0iSjapNAuNiKChY1CFAV/YEEiJLEUEiHwWew8WXfvy64DC3fOPWfmzOXufagt9RiA+kBt5vpe7h3NvNXxK2EttamOdeSLyRsr8FrdvORuU2915D19N+H9M0cN1uMP2/FbHVUX1LvqlPpdPaUuqyNqQ10vYVnnYWpVxxOr6jXU1dxb7cDWu3g71efqT/Vs7pX6lnjVHNO5rvPSg23JgxwGHgG7Mr8DTEXEPPAOaFYnXsLUPcAl4DPwCTiUW4uJrQCnE5tMrBQXgd3AGaCpHqzpW8cbBm7W1K6ix9/WTF4Bx3P9tk+R7hgCbgDzETGjvgYeqz+A2xGxBKBuT/6v5DWAIfVcDvQEmANORsSC+hG4ALws9Lxc4FVz7AV2bOL3fLe/6ibMAs/+c/gqAhj9m0S8oX0rxoFrA2jHgf0R8SCxhnoVONBHW+LNAtPA+9qGBX/VIWyk+EOfxqWotN/UCXWO9nWfBg6rE4NqE1sBWsBan74l3kZEPN1MVPJXHQIR8RVYyvQ6cEU9Qfv/M9NRpAdL7SRwBJgA9iW2mlhtFHgvImKuw0td3yJvgOj1V/OCll7f6nUvYS11rePLspLYsjqS3PvJ/dKh7f46lLyU+g706pe8lLA/fY3r7Qqa+vgAAAAASUVORK5CYII=" alt="NODESTRADAMUS"></h1>
+    <h1 id="home-title"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGkAAAAOCAYAAAAsczLYAAABjUlEQVR4nNVYW5KEMAjErT0I3v9Qk5u4P1qLBDqdh7Oz/aNCuoGQRMvtOA6VO4qIMDZkZ/0MZjWKudfAjrSLe2b4hdBE/mr8djbpdRp240Q2ZGf9ftyoxt7widwn5hXYUexyXhl+Nn/2PuOkOXw5I5pMJLoH98hvn7229aN8LDL9i6/u2dtR/krwJfGzgPX7JmUBfINak8hMsm/UhUJyMn6GbJFF8aL8mZWP7CyqfKImdYsshj6s/9fxWlBvyJo0uxpaYHamPxajncPupt6TYDW/BVi/b1LvETICm0iR351pE43GFKkR2S3/HfVY+CaOcKv6v6dSWoci8Ut49STPrvynTpgioP7ouHt69Vl9lfvXU/Tlp9KHd++eFfHVcKv6s3cSCqTAx8KfwX6Lz575Gd9/4o7otvhlQBfWHzUpChJNqrVHQZHfjmHirwSjj/Jn+DOo9D/lnWShHfZs7CdDe/09Tbp+b7R+F7F+pG3tFl5n1adwK/9ZtOqD/u2f/GCVBTpWj9WKxrb4PfqU3g+MVpU9ZDdfSgAAAABJRU5ErkJggg==" alt="NODESTRADAMUS"></h1>
     <div class="subtitle-row">
       <div class="subtitle"><span id="subtitle">Live concert visuals</span></div>
       <button class="icon-button" id="subtitle-toggle" type="button" aria-label="Pause rotating subtitle" hidden>Ⅱ</button>
@@ -112,6 +112,16 @@ h1 img { image-rendering:pixelated; filter:drop-shadow(0 0 2px white) drop-shado
   <a href="https://www.instagram.com/nodestradamus_/">@nodestradamus_ ↗</a>
 </footer>
 <script>
+const titleImage = document.querySelector("#home-title img");
+function sizeTitle() {
+  const dpr = window.devicePixelRatio || 1;
+  const available = Math.min(titleImage.parentElement.clientWidth, 1120);
+  const scale = Math.max(1, Math.floor(available * dpr / 105));
+  titleImage.style.width = (scale * 105 / dpr) + "px";
+}
+sizeTitle();
+window.addEventListener("resize", sizeTitle);
+
 const lines = ["Live concert visuals", "3D and VFX", "Real-time visual systems"];
 const subtitle = document.querySelector("#subtitle");
 const toggle = document.querySelector("#subtitle-toggle");
